@@ -349,6 +349,43 @@ input[type=color]{padding:6px!important;cursor:pointer}input[type=file]{padding:
 @media (max-width:760px){.lado{flex-wrap:wrap;overflow:visible;gap:2px}.lado a{min-height:48px}.lado .sair{margin-top:0}}
 /* telas fora da vista só são desenhadas quando chegam perto: a página abre bem mais rápido */
 .pg-app .telas section{content-visibility:auto;contain-intrinsic-size:auto 390px auto 860px}
+
+/* ---- web com as telas do aplicativo (mesmas peças, moldura de computador) ---- */
+.pg-web .kit{display:block;height:auto;max-width:640px;margin-top:18px;overflow:visible;border:0;border-radius:0;box-shadow:none;background:none;font-size:16px;container-type:inline-size;
+  --a-fundo:var(--noite);--a-sup:var(--m1);--a-linha:var(--linha);--a-borda:var(--borda);--a-texto:var(--marfim);--a-suave:var(--nevoa);--a-acao:#ff8f3f;--a-acao-texto:var(--cobre-texto);--a-sobre:#1a0b00;--a-ok:var(--ok);--a-erro:var(--erro);--a-aviso:var(--aviso);color:var(--a-texto)}
+.pg-web .kit.larga{max-width:900px}
+.pg-web .kit .k-corpo{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pg-web .kit .a-pe{margin-top:18px;padding:16px;border-radius:16px;border:1px solid var(--linha)}
+.pg-web .kit .a-troca{margin:0}
+.pg-web .kit .chips{margin:0;padding:2px 0;flex-wrap:wrap}
+.pg-web .login .kit{margin:0}.pg-web .login .k-corpo{gap:12px}.pg-web .login .a-pe{margin-top:14px}
+.pg-web .cab .selo{font-size:14px;background:var(--m1)}
+.kit .t-ondas{height:56px}
+.lado a{min-height:48px}
+/* peças comuns novas */
+.marca{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600;font-size:14px;cursor:pointer}.marca input{width:22px;height:22px;flex:none;accent-color:#ff8a36}
+.bloco-cli{display:grid;gap:8px}.bloco-cli.falta{padding:12px;border-radius:14px;border:1px dashed var(--a-borda)}
+.escolha-salvar{display:grid;gap:8px}.escolha-salvar[hidden]{display:none}
+.novo-cli{display:grid;gap:10px}.novo-cli[hidden],[data-resultado][hidden]{display:none}
+.a-busca+*{min-width:0}
+.fone .passo input,.kit .passo input{width:64px;min-height:48px;text-align:center;border-radius:10px;border:1px solid var(--a-borda);background:var(--a-fundo);color:var(--a-texto);font-size:17px;font-weight:700}
+.parcelas em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--a-suave)}
+.a-troca button{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;font-size:13px;font-weight:700;color:var(--a-suave)}.a-troca button[aria-current=true]{background:var(--a-texto);color:var(--a-fundo)}
+.fone .dupla .btn,.kit .dupla .btn{font-size:13px;padding:0 8px}
+.pend{display:inline-flex;align-items:center;gap:4px;min-height:48px;flex:none;font-size:13px;font-weight:700;color:var(--a-aviso);white-space:nowrap}
+.fone .a-abas{grid-template-columns:repeat(5,minmax(0,1fr))}.fone .a-abas a{font-size:11.5px;font-stretch:82%}
+@container (max-width:340px){.pend span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.fone .resumo dd,.kit .resumo dd{white-space:normal;text-align:right;min-width:0;overflow-wrap:anywhere}
+.t-folha span i:first-child{min-width:0}
+.diz button{margin-left:14px;min-height:44px;padding:0 8px;font-weight:800;text-decoration:underline;color:inherit}
+.texto-doc{max-width:720px;margin:0 auto;padding:32px 16px 64px;display:grid;gap:14px}.texto-doc h1{font-size:clamp(40px,6vw,64px);line-height:1}.texto-doc h2{font-size:26px;line-height:1.1;margin-top:8px}
+.rascunho{padding:12px 16px;border-radius:12px;background:var(--aviso-fundo);color:var(--aviso)}
+.dono .empresas{list-style:none;display:grid;gap:14px}.dono #painel-dono{display:grid;gap:14px}.dono .erros{padding-left:20px}.dono .conta dd{white-space:normal;text-align:right;overflow-wrap:anywhere;min-width:0}
+.dono [hidden]{display:none!important}
+.aceite a{text-decoration:underline;font-weight:700}
+.cab-fim{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+@media (max-width:760px){.lado{justify-content:space-between;flex-wrap:nowrap;padding-inline:4px}.lado a{padding:0 8px;font-size:13px}.lado .sair{display:flex}}
+@media (max-width:359px){.lado a{padding:0 5px;font-size:12px}}
 :root{--disj:url(ativos/disj-escuro.webp);--cabos:url(ativos/cabos-escuro.webp);--barra:url(ativos/barra-escuro.webp)}[data-tema=claro]{--disj:url(ativos/disj-claro.webp);--cabos:url(ativos/cabos-claro.webp);--barra:url(ativos/barra-claro.webp)}</style>
 </head>
 <body class="placa-fundo pg-form">
@@ -357,7 +394,7 @@ input[type=color]{padding:6px!important;cursor:pointer}input[type=file]{padding:
   <div class="acoes-topo"><a class="voltar" href="indice.html">Todas as telas</a><button class="bt-tema"></button></div>
 </header>
 <main class="duas">
-  <ol class="trilha" aria-label="Etapas"><li class="ligada" aria-current=step><span class="alav"></span>Criar conta</li><li class="" ><span class="alav"></span>Conferir</li><li class="" ><span class="alav"></span>Liberado</li></ol>
+  <ol class="trilha" aria-label="Etapas"><li class="ligada" aria-current=step><span class="alav"></span>Criar conta</li><li class=""><span class="alav"></span>Confirmar e-mail</li><li class=""><span class="alav"></span>Conferir</li><li class=""><span class="alav"></span>Liberado</li></ol>
   <div class="intro janela"><h1>Crie a conta da sua empresa</h1><p>Só o necessário para começar. Logo, CNPJ e responsável você coloca depois.</p></div>
   <form class="cartao mod" action="compra.html">
     <fieldset class="opcoes"><legend>Plano</legend>
@@ -365,12 +402,13 @@ input[type=color]{padding:6px!important;cursor:pointer}input[type=file]{padding:
       <label><input type="radio" name="plano" value="mes"><i class="alav" aria-hidden="true"></i><span><b>Com IA, por mês</b>R$ 59,90 agora, depois R$ 10/mês</span></label>
       <label><input type="radio" name="plano" value="ano"><i class="alav" aria-hidden="true"></i><span><b>Com IA, por ano</b>R$ 149,90 agora, depois R$ 100/ano</span></label>
     </fieldset>
+    <button type="button" class="btn btn-linha" id="google">Continuar com o Google</button>
     <label class="campo">E-mail<input type="email" name="email" required autocomplete="email" placeholder="voce@exemplo.com.br"></label>
     <label class="campo">Crie uma senha<input type="password" required minlength="8" autocomplete="new-password" placeholder="pelo menos 8 caracteres"></label>
-    <label class="aceite"><input type="checkbox" required><span>Li e aceito os termos de uso e a política de privacidade.</span></label>
+    <label class="aceite"><input type="checkbox" required><span>Li e aceito os <a href="termos.html" target="_blank">termos de uso</a> e a <a href="privacidade.html" target="_blank">política de privacidade</a>.</span></label>
     <button class="btn btn-cobre">Continuar para conferir</button>
     <p class="nota">Demonstração: nada é enviado nem cobrado.</p>
   </form>
 </main>
-<script>(function(){var e={lupa:`<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>`,lampada:`<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.600 1-2.100A6 6 0 0 0 12 3Z"/>`,tomada:`<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10v4M15 10v4"/>`,disjuntor:`<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 9h4v6h-4ZM10 6h4M10 18h4"/>`,fio:`<path d="M4 8c6 0 4 10 10 10h6M4 4v8M20 14v8"/>`,mic:`<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6.5 8.500a6.500 6.500 0 0 0 13 0M12 18v3"/>`,casa:`<path d="m4 11 8-7 8 7v9h-5v-6H9v6H4Z"/>`,lista:`<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`,preco:`<path d="M4 4h7l9 9-7 7-9-9ZM8.500 8.500h.01"/>`,empresa:`<path d="M5 21V5l9-2v18M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/>`,ok:`<path d="m5 12.500 4.500 4.500L19 7.500"/>`,alerta:`<path d="M12 4 2.500 20h19ZM12 10v4M12 17h.01"/>`,nuvem:`<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.500 4.500 0 0 1-.5 9Z"/>`,sem:`<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.500 4.500 0 0 1-.5 9ZM3 3l18 18"/>`,tocar:`<path d="M8 5v14l11-7Z"/>`,voltar:`<path d="m15 5-7 7 7 7"/>`,mais:`<path d="M12 5v14M5 12h14"/>`,menos:`<path d="M5 12h14"/>`,pdf:`<path d="M6 3h9l4 4v14H6ZM14 3v5h5M9 13h7M9 17h7"/>`,envio:`<path d="M21 3 3 10.500l7 3 3 7Zm0 0L10 13.500"/>`,computador:`<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M2 19h20"/>`,aparelho:`<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>`,lapis:`<path d="M4 20h4L19 9l-4-4L4 16Z"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,sol:`<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>`,lua:`<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>`},t=(t,n=``)=>`<svg class="ic ${n}" viewBox="0 0 24 24" aria-hidden="true">${e[t]}</svg>`;{let e=()=>document.documentElement.dataset.tema;document.querySelectorAll(`.bt-tema`).forEach(t=>{t.type=`button`,t.innerHTML=`<span class="dj" aria-hidden="true"></span>`,t.setAttribute(`role`,`switch`);let n=()=>{t.setAttribute(`aria-label`,`Tema claro`),t.setAttribute(`aria-checked`,e()===`claro`),t.title=e()===`claro`?`Desligar a luz (tema escuro)`:`Ligar a luz (tema claro)`};n(),t.addEventListener(`click`,()=>{document.documentElement.dataset.tema=e()===`claro`?`escuro`:`claro`;try{localStorage.setItem(`tema`,e())}catch{}n(),dispatchEvent(new CustomEvent(`tema`,{detail:e()}))})}),document.querySelectorAll(`[data-ic]`).forEach(e=>e.insertAdjacentHTML(`afterbegin`,t(e.dataset.ic)))}var n=new URLSearchParams(location.search).get(`plano`)||location.hash.slice(1);n&&document.querySelector(`[value="${n}"]`)?.setAttribute(`checked`,``);var r=document.querySelector(`form`);r.addEventListener(`submit`,e=>{e.preventDefault();let t=new FormData(r).get(`plano`);t?location.href=`compra.html#`+t:(r.querySelector(`[name=plano]`).focus(),r.querySelector(`legend`).textContent=`Plano: escolha um`)})})();</script>
+<script>(function(){var e={lupa:`<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>`,lampada:`<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.600 1-2.100A6 6 0 0 0 12 3Z"/>`,tomada:`<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10v4M15 10v4"/>`,disjuntor:`<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 9h4v6h-4ZM10 6h4M10 18h4"/>`,fio:`<path d="M4 8c6 0 4 10 10 10h6M4 4v8M20 14v8"/>`,mic:`<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6.5 8.500a6.500 6.500 0 0 0 13 0M12 18v3"/>`,pessoa:`<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.500 8 7"/>`,casa:`<path d="m4 11 8-7 8 7v9h-5v-6H9v6H4Z"/>`,lista:`<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`,preco:`<path d="M4 4h7l9 9-7 7-9-9ZM8.500 8.500h.01"/>`,empresa:`<path d="M5 21V5l9-2v18M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/>`,ok:`<path d="m5 12.500 4.500 4.500L19 7.500"/>`,alerta:`<path d="M12 4 2.500 20h19ZM12 10v4M12 17h.01"/>`,nuvem:`<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.500 4.500 0 0 1-.5 9Z"/>`,sem:`<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.500 4.500 0 0 1-.5 9ZM3 3l18 18"/>`,tocar:`<path d="M8 5v14l11-7Z"/>`,voltar:`<path d="m15 5-7 7 7 7"/>`,mais:`<path d="M12 5v14M5 12h14"/>`,menos:`<path d="M5 12h14"/>`,pdf:`<path d="M6 3h9l4 4v14H6ZM14 3v5h5M9 13h7M9 17h7"/>`,envio:`<path d="M21 3 3 10.500l7 3 3 7Zm0 0L10 13.500"/>`,computador:`<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M2 19h20"/>`,aparelho:`<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>`,lapis:`<path d="M4 20h4L19 9l-4-4L4 16Z"/>`,menu:`<path d="M4 7h16M4 12h16M4 17h16"/>`,sol:`<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>`,lua:`<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/>`},t=(t,n=``)=>`<svg class="ic ${n}" viewBox="0 0 24 24" aria-hidden="true">${e[t]}</svg>`;{let e=()=>document.documentElement.dataset.tema;document.querySelectorAll(`.bt-tema`).forEach(t=>{t.type=`button`,t.innerHTML=`<span class="dj" aria-hidden="true"></span>`,t.setAttribute(`role`,`switch`);let n=()=>{t.setAttribute(`aria-label`,`Tema claro`),t.setAttribute(`aria-checked`,e()===`claro`),t.title=e()===`claro`?`Desligar a luz (tema escuro)`:`Ligar a luz (tema claro)`};n(),t.addEventListener(`click`,()=>{document.documentElement.dataset.tema=e()===`claro`?`escuro`:`claro`;try{localStorage.setItem(`tema`,e())}catch{}n(),dispatchEvent(new CustomEvent(`tema`,{detail:e()}))})}),document.querySelectorAll(`[data-ic]`).forEach(e=>e.insertAdjacentHTML(`afterbegin`,t(e.dataset.ic)))}var n=new URLSearchParams(location.search).get(`plano`)||location.hash.slice(1);n&&document.querySelector(`[value="${n}"]`)?.setAttribute(`checked`,``);var r=document.querySelector(`form`);document.getElementById(`google`).addEventListener(`click`,e=>{let t=new FormData(r).get(`plano`);t?r.querySelector(`.aceite input`).reportValidity()&&(e.target.textContent=`Conta Google conferida (demonstração)`,setTimeout(()=>location.href=`compra.html#`+t,700)):(r.querySelector(`[name=plano]`).focus(),r.querySelector(`legend`).textContent=`Plano: escolha um`)}),r.addEventListener(`submit`,e=>{e.preventDefault();let t=new FormData(r).get(`plano`);t?location.href=`confirmar.html#`+t:(r.querySelector(`[name=plano]`).focus(),r.querySelector(`legend`).textContent=`Plano: escolha um`)})})();</script>
 </body></html>
