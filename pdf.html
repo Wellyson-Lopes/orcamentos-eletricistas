@@ -347,6 +347,8 @@ input[type=color]{padding:6px!important;cursor:pointer}input[type=file]{padding:
   .cat.produtos li{grid-template-columns:54px minmax(0,1fr)}.cat.produtos li .cat-nome{grid-column:2}.cat.produtos li>.campo:not(.cat-nome),.cat.produtos li>.it-x{grid-column:1/-1}.cat.servicos li{grid-template-columns:minmax(0,1fr)}}
 .painel .cab .btn-linha{background:var(--vidro);backdrop-filter:blur(8px)}
 @media (max-width:760px){.lado{flex-wrap:wrap;overflow:visible;gap:2px}.lado a{min-height:48px}.lado .sair{margin-top:0}}
+/* telas fora da vista só são desenhadas quando chegam perto: a página abre bem mais rápido */
+.pg-app .telas section{content-visibility:auto;contain-intrinsic-size:auto 390px auto 860px}
 </style>
 </head>
 <body class="placa-fundo pg-pdf">
